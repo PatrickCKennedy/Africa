@@ -1699,6 +1699,40 @@ end
 %%
 % ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
         end % end if statement for non-hibernation/non-torpor phases.
+
+% ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+% INTERIM RESULTS EXPORT:
+% Exporting results at interim checkpoints (i.e., we save progress every 1,000 years):
+        checkpoint_interval_years = 1000;
+        if mod(Phase, 6*checkpoint_interval_years) == 0
+            years_done = Phase/6;
+            CP_phases = YearlyPhasesList(1:Phase);
+            CP_last   = round(0.8*Phase):Phase;                        % Final 20% of phases run so far.
+            CP_rad    = foundations_Radius(CP_last);
+            CP_ph     = CP_phases(CP_last);
+            CP_vector = nan(1,38);
+            CP_vector(1) = ThisSimulationNumber;
+            yrs = whole_year_relatedness_tracker(1:years_done);
+            CP_vector(2) = mean(yrs(round(0.8*years_done):end), 'omitnan');
+            for p = 1:6
+                CP_vector(14+p) = mean(CP_rad(CP_ph == p));            % Columns 15-20: foundations per phase (for social synchrony)
+            end
+            CP.this_Simulation_Outputs_Vector = CP_vector;
+            CP.relatedness_tracker       = relatedness_tracker(1:Phase);
+            CP.foundations_Radius        = foundations_Radius(1:Phase);
+            CP.NewWorkerAverageCondition = NewWorkerAverageCondition(1:Phase);
+            CP.YearlyPhasesList          = CP_phases;
+            CP.sister_nest_tracker       = sister_nest_tracker;
+            CP.whole_year_relatedness_tracker = whole_year_relatedness_tracker(1:years_done);
+            CP.years_done = years_done;
+            save(sprintf('Checkpoint_Year%d_SimulationID_"%d".mat', years_done, ThisSimulationNumber), '-struct', 'CP');
+            disp(['Checkpoint saved at year ', num2str(years_done)])
+            clear CP CP_*
+        end
+
+% ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+% ENDING THE WHOLE PHASE:
+
 end % end phase.   
 toc; % end timer
 
