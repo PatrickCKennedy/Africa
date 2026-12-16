@@ -540,6 +540,8 @@ end % end of if FiguresOnOrOff toggle.
                 % (2) In torpor phases, all wasps remain on their parental nest (effectively in a state of suspended animation), rather than leaving the nest to enter a hibernaculum with other wasps on the site
                 % (3) In torpor phases, the parental nest survives, but brood production is temporarily suspended
 
+% Optional torpor colony survival section:
+%{
         % Torpor survival function:
                     ind = find(~isnan(Wasps(4,:,:)));                               % Identifies all existing wasps in the population.
                     [row,col,page] = ind2sub(size(Wasps(4,:,:)), ind);              % Provides the wasp slot id (column, 'col') and site ('page') for each existing wasp in the population.
@@ -568,7 +570,7 @@ end % end of if FiguresOnOrOff toggle.
                             % Set all these wasp slots back to 'NaN' using the linear index approach (https://uk.mathworks.com/matlabcentral/answers/2000108-efficiently-moving-values-in-a-3-dimensional-array):
                             torpor_wasps_in_dying_colonies=sub2ind(  [nWasps,nSites],col,page  );  % Identify the linear indices of all wasps who are scheduled to die.
                             Wasps(4:end,torpor_wasps_in_dying_colonies)=nan;                       % All members of dying colonies die. Their rows revert to 'NaN'.
-          
+%}
                 % Just like the hibernation phases, the normal processing sections below are skipped during torpor.
 
         % - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
