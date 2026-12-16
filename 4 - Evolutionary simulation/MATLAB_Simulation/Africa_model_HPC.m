@@ -355,7 +355,7 @@ for Phase = 1:TotalPhases
                         elseif PhaseOfYear == 5
                             y_maternal_allele_row = 12; x_maternal_allele_row = 24; k_maternal_allele_row = 43; z_maternal_allele_row = 55; 
                         elseif PhaseOfYear == 6
-                            y_maternal_allele_row = 14; x_maternal_allele_row = 16; k_maternal_allele_row = 45; z_maternal_allele_row = 57; 
+                            y_maternal_allele_row = 14; x_maternal_allele_row = 26; k_maternal_allele_row = 45; z_maternal_allele_row = 57; 
                         end % end of checking through phases of the year.
                         % In each case, the paternal alleles are the next row:
                             y_paternal_allele_row = y_maternal_allele_row + 1; 
@@ -1508,7 +1508,6 @@ end % End long section that only applies if foundations have been constructed.
                     %tic
                     %%
                     %toc
-% THIS SECTION IS NOT 100% PERFECT YET: THERE IS NO MENDELIAN SEGREGATION IN THE TRANSMISSION OF ALLELES FROM MOTHERS TO SONS! THEY CURRENTLY EITHER GET THE WHOLE MATERNAL ALLELE SET IN THE MOTHER OR THE WHOLE PATERNAL ALLELE SET IN THE MOTHER!
 
                     % We assume complete mixing (global dispersal) male dispersal in the landscape.
                     % We assume that only colonies (i.e., queens) that survive to late maturity (phases 3 and above) produce males (another benefit of cooperation enabling colony survival).
